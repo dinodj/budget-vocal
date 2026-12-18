@@ -4,14 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <title>Budget Vocal</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+<!-- CSP : 'unsafe-inline' et 'unsafe-eval' restent nécessaires tant que Babel compile le code dans le navigateur.
+     connect-src 'none' bloque toute exfiltration réseau des données locales. À durcir le jour où le code sera pré-compilé. -->
+
 <meta name="theme-color" content="#16302B" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Budget Vocal" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316302B'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%8E%99%EF%B8%8F%3C/text%3E%3C/svg%3E" />
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" integrity="sha384-x/ilTFv/u/eu6YSmkFDZl5V5Mm/pkxxcVv2cVJOrr1J0rvILhMvRBCy6yA75wYBj" crossorigin="anonymous"></script>
 <style>html,body{margin:0;padding:0;background:#EDF1EB}#root{min-height:100vh}</style>
 </head>
 <body>
@@ -77,7 +81,7 @@ const DAILY_TIPS = [
   { icon: "🥖", title: "Panier anti-gaspi", body: "Too Good To Go : paniers boulangerie/primeur à −60/70 % en fin de journée. Parfait pour le goûter des enfants." },
   { icon: "🛒", title: "Drive plutôt que magasin", body: "Commander en drive évite les achats impulsifs (souvent 15–20 % du ticket). Et tu peux passer par iGraal/Poulpeo pour du cashback sur le drive." },
   { icon: "🏷️", title: "Marques distributeur", body: "Marque Repère (Leclerc), produits Lidl, Labell (Intermarché) : mêmes usines, 25–30 % moins cher que les grandes marques sur les basiques." },
-  { icon: "🍲", title: "Batch cooking dimanche", body: "Cuisiner 4–5 repas d'avance le dimanche réduit plats préparés et livraisons : 100–150 €/mois d'économie pour un foyer de 5." },
+  { icon: "🍲", title: "Batch cooking dimanche", body: "Cuisiner 4–5 repas d'avance le dimanche réduit plats préparés et livraisons : une belle économie mensuelle pour un foyer." },
   { icon: "⚖️", title: "Compare au prix/kilo", body: "En rayon, ignore le prix affiché, compare le prix au kilo/litre en petit sur l'étiquette. Les formats \"familiaux\" ne sont pas toujours les moins chers." },
   { icon: "📆", title: "Fais tes courses le mercredi", body: "Nouveaux catalogues + rayons réapprovisionnés + stickers anti-gaspi en matinée : le mercredi matin est le meilleur créneau promo." },
   { icon: "📉", title: "Traque tes abonnements", body: "Ouvre le rapport mensuel et regarde la catégorie Abonnements : un doublon streaming ou un forfait mal négocié = 20–40 €/mois qui dorment." },
@@ -90,7 +94,7 @@ const DEALS = [
     items: [
       { t: "Lidl / Aldi", d: "Base des courses : épicerie, hygiène, produits frais. Catalogue hebdo avec promos jusqu'à −50 %, nouveau prospectus en ligne dès le mercredi. Active Lidl Plus pour les coupons perso." },
       { t: "Leclerc", d: "Le moins cher des hypers pour le complément (grandes marques en promo, carburant à prix coûtant). Marque Repère pour les basiques. Passe par le drive + cashback." },
-      { t: "Marchés parisiens (fin de matinée)", d: "Fruits & légumes bradés à la fermeture (vers 13h). Marché de Grenelle et Convention dans le 15e." },
+      { t: "Marchés parisiens (fin de matinée)", d: "Fruits & légumes bradés à la fermeture (vers 13h). Choisis celui de ton quartier." },
       { t: "Anti-crise.fr / catalogues en ligne", d: "Tous les prospectus (Lidl, Leclerc, Carrefour, Auchan, Intermarché…) au même endroit pour comparer les promos de la semaine avant de choisir l'enseigne." },
     ],
   },
@@ -108,16 +112,16 @@ const DEALS = [
     items: [
       { t: "Too Good To Go", d: "Paniers surprise à −60/70 % chez les commerçants du quartier en fin de journée." },
       { t: "Stickers −30/−50 %", d: "Rayons frais tôt le matin : produits à DLC courte parfaits pour le batch cooking du jour même." },
-      { t: "Congélateur = allié", d: "Acheter la viande/le pain en grosse promo et congeler en portions. Gros levier pour une famille de 5." },
+      { t: "Congélateur = allié", d: "Acheter la viande/le pain en grosse promo et congeler en portions. Gros levier pour une famille." },
     ],
   },
   {
     section: "👨‍👩‍👧‍👦 Spécial famille",
     items: [
-      { t: "Forfait mobile groupé", d: "5 lignes B&You / RED / Free : 40–60 €/mois au total au lieu de 100+ en lignes séparées." },
+      { t: "Forfait mobile groupé", d: "Plusieurs lignes B&You / RED / Free en forfait groupé coûtent bien moins cher que des lignes séparées." },
       { t: "Streaming en famille", d: "Spotify Famille ≈ 18 €/mois pour 6 comptes. Couper les doublons Netflix/Disney selon les mois." },
-      { t: "Étudiants (20 & 22 ans)", d: "Resto U à 1 € (boursiers), Imagine R Étudiant, carte SNCF Avantage Jeune, bourse CROUS + APL à vérifier." },
-      { t: "Collégien (13 ans)", d: "Imagine R Scolaire (~28 €/mois), Allocation de Rentrée Scolaire (CAF) fin août, Pass Culture dès 15 ans à anticiper." },
+      { t: "Étudiants", d: "Resto U à 1 € (boursiers), Imagine R Étudiant, carte SNCF Avantage Jeune, bourse CROUS + APL à vérifier." },
+      { t: "Collégiens", d: "Imagine R Scolaire, Allocation de Rentrée Scolaire (CAF) fin août, Pass Culture dès 15 ans à anticiper." },
     ],
   },
   {
@@ -133,7 +137,7 @@ const DEALS = [
     section: "💻 Électronique & informatique",
     items: [
       { t: "Reconditionné d'abord", d: "Back Market, Recommerce, ou le rayon reconditionné Amazon/Fnac : téléphones et ordis −30 à −60 % avec 12-24 mois de garantie. Pour les ados, c'est le réflexe par défaut." },
-      { t: "Tarifs éducation (20 & 22 ans)", d: "S'ils sont étudiants : Apple et Microsoft Éducation (−10 % + offres rentrée), suites Adobe/Office étudiantes, et Unidays/Student Beans pour des dizaines de réductions vérifiées." },
+      { t: "Tarifs éducation", d: "Pour les étudiants : Apple et Microsoft Éducation (−10 % + offres rentrée), suites Adobe/Office étudiantes, et Unidays/Student Beans pour des dizaines de réductions vérifiées." },
       { t: "Dealabs pour acheter au bon moment", d: "Crée une alerte sur le produit visé : la communauté signale le vrai prix plancher. Évite d'acheter hors des promos signalées, surtout hors Black Friday/soldes." },
       { t: "Garantie légale = 2 ans gratuits", d: "Toute extension de garantie payante en caisse fait double emploi avec la garantie légale de conformité de 2 ans. Refuse poliment, c'est de l'argent économisé à chaque achat." },
     ],
@@ -141,28 +145,28 @@ const DEALS = [
   {
     section: "🎢 Sorties & loisirs",
     items: [
-      { t: "Musées : quasi gratuits pour vous 5", d: "Collections permanentes des musées nationaux gratuites pour les -26 ans résidents UE (vos 3 enfants !) et pour tous le 1er dimanche du mois dans beaucoup de musées. Il ne reste que 2 billets adultes à payer." },
+      { t: "Musées : souvent gratuits", d: "Collections permanentes des musées nationaux gratuites pour les -26 ans résidents UE, et pour tous le 1er dimanche du mois dans beaucoup de musées." },
       { t: "Cinéma malin", d: "Fête du Cinéma (fin juin) et Printemps du Cinéma (mars) à ~5 € la séance, séances du matin à tarif réduit, et cartes UGC/CGR si vous y allez souvent." },
-      { t: "CE Ponticelli", d: "Ta billetterie CE (parcs d'attractions, cinéma, spectacles, piscines) est souvent à −20/50 % — le réflexe à prendre AVANT tout achat de sortie familiale." },
-      { t: "Pass Culture & gratuité Paris", d: "Pass Culture : 50 € à 17 ans puis 150 € à 18 ans pour le collégien plus tard. Et Paris regorge de gratuit : bibliothèques, parcs, Paris Plages, Nuit Blanche, fêtes de quartier du 15e." },
+      { t: "Billetterie CE", d: "Si ton employeur propose une billetterie CE (parcs d'attractions, cinéma, spectacles, piscines), elle est souvent à −20/50 % — le réflexe à prendre AVANT tout achat de sortie familiale." },
+      { t: "Pass Culture & gratuité Paris", d: "Pass Culture : 50 € à 17 ans puis 150 € à 18 ans. Et Paris regorge de gratuit : bibliothèques, parcs, Paris Plages, Nuit Blanche, fêtes de quartier." },
     ],
   },
   {
     section: "🍽️ Restos",
     items: [
-      { t: "TheFork (LaFourchette)", d: "Réserve via l'app : −30 à −50 % sur l'addition dans des milliers de restos parisiens + programme de fidélité Yums. À 5, la remise change tout." },
+      { t: "TheFork (LaFourchette)", d: "Réserve via l'app : −30 à −50 % sur l'addition dans des milliers de restos parisiens + programme de fidélité Yums. En famille, la remise change tout." },
       { t: "Formule midi plutôt que soir", d: "Le même resto coûte souvent 30-40 % de moins le midi. Pour les sorties famille, vise le déjeuner du samedi plutôt que le dîner." },
       { t: "Apps de fastfood", d: "Les coupons des apps McDo/Burger King/KFC divisent régulièrement l'addition par deux pour les ados — toujours commander via l'app, jamais en caisse." },
-      { t: "Anniversaires & fidélité", d: "Beaucoup de chaînes offrent menu ou dessert le jour de l'anniversaire via leur programme (inscris les 5 dates). Et Too Good To Go marche aussi pour traiteurs et restos." },
+      { t: "Anniversaires & fidélité", d: "Beaucoup de chaînes offrent menu ou dessert le jour de l'anniversaire via leur programme (inscris les dates de chacun). Et Too Good To Go marche aussi pour traiteurs et restos." },
     ],
   },
   {
     section: "✈️ Voyages",
     items: [
-      { t: "Cartes SNCF adaptées à chacun", d: "Carte Avantage Adulte (49 €/an : −30 % titulaire + enfants −60 %) rentabilisée en 1-2 trajets, Avantage Jeune pour les 20 et 22 ans, et Ouigo réservé tôt pour les prix planchers." },
-      { t: "Aides vacances CAF (VACAF)", d: "Selon ton quotient familial, la CAF peut financer une partie d'un séjour en village vacances agréé ou d'une colonie pour le collégien. Vérifie ton droit sur caf.fr — très sous-utilisé." },
-      { t: "Vols : alertes + flexibilité", d: "Google Flights avec alertes prix, réservation 2-4 mois à l'avance pour les vacances scolaires, et compare les aéroports (Orly vs Roissy vs Beauvais). Bagage cabine seul à 5 = souvent 150-250 € économisés." },
-      { t: "Hébergement famille de 5", d: "À 5, l'appart (Airbnb/appart-hôtel avec cuisine) bat presque toujours 2 chambres d'hôtel — et cuisiner 1 repas/jour sur place réduit le budget vacances de 30 %. HomeExchange (échange de maisons) peut le réduire à quasi zéro." },
+      { t: "Cartes SNCF adaptées à chacun", d: "Carte Avantage Adulte (49 €/an : −30 % titulaire + enfants −60 %) rentabilisée en 1-2 trajets, Avantage Jeune pour les jeunes, et Ouigo réservé tôt pour les prix planchers." },
+      { t: "Aides vacances CAF (VACAF)", d: "Selon ton quotient familial, la CAF peut financer une partie d'un séjour en village vacances agréé ou d'une colonie pour les enfants. Vérifie ton droit sur caf.fr — très sous-utilisé." },
+      { t: "Vols : alertes + flexibilité", d: "Google Flights avec alertes prix, réservation 2-4 mois à l'avance pour les vacances scolaires, et compare les aéroports (Orly vs Roissy vs Beauvais). Bagage cabine seul en famille = souvent plus de 100 € économisés." },
+      { t: "Hébergement famille", d: "En famille, l'appart (Airbnb/appart-hôtel avec cuisine) bat presque toujours 2 chambres d'hôtel — et cuisiner 1 repas/jour sur place réduit le budget vacances de 30 %. HomeExchange (échange de maisons) peut le réduire à quasi zéro." },
     ],
   },
 ];
@@ -176,16 +180,53 @@ const isLastDayOfMonth = (d) => { const n = new Date(d); n.setDate(n.getDate() +
 const fmt = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const fmtDate = (d) => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 
-/* ── Parsing (vocal ou dictée) ── */
+/* ── Parsing (vocal ou dictée) ──
+   Gère : « 32,50 », « 32 euros 50 », « 2 400 euros »,
+   « trente-deux euros cinquante », « deux mille quatre cents euros ». */
+const FR_UNITS = { zéro:0, zero:0, un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6, sept:7, huit:8, neuf:9, dix:10, onze:11, douze:12, treize:13, quatorze:14, quinze:15, seize:16, vingt:20, vingts:20, trente:30, quarante:40, cinquante:50, soixante:60 };
+function frWordsToNumber(words) {
+  let total = 0, current = 0, seen = false;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w === "et") continue;
+    if (w === "quatre" && (words[i + 1] === "vingt" || words[i + 1] === "vingts")) { current += 80; seen = true; i++; continue; }
+    if (w === "cent" || w === "cents") { current = (current || 1) * 100; seen = true; }
+    else if (w === "mille") { total += (current || 1) * 1000; current = 0; seen = true; }
+    else if (w in FR_UNITS) { current += FR_UNITS[w]; seen = true; }
+    else return null;
+  }
+  return seen ? total + current : null;
+}
+const FR_NUM_WORD = "(?:cinquante|soixante|quarante|trente|vingts?|quinze|seize|quatorze|treize|douze|onze|quatre|neuf|huit|sept|cinq|deux|trois|zéro|zero|une?|dix|cents?|mille|et)";
 function parseUtterance(raw) {
-  const text = raw.toLowerCase().trim();
-  const numMatch = text.match(/(\d+(?:[.,]\d{1,2})?)/);
-  const amount = numMatch ? parseFloat(numMatch[1].replace(",", ".")) : null;
-  let label = text
-    .replace(numMatch ? numMatch[0] : "", "")
-    .replace(/euros?|€|centimes?/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const text = raw.toLowerCase().replace(/[-\u2011]/g, " ").replace(/\s+/g, " ").trim();
+  let amount = null, matched = "";
+  // a) Montant en chiffres suivi de « euros » (+ centimes éventuels)
+  let m = text.match(/(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,](\d{1,2}))?\s*(?:euros?|€)(?:\s*(?:et\s*)?(\d{1,2})(?:\s*centimes?)?)?/);
+  if (m) {
+    amount = parseFloat(m[1].replace(/[ \u00a0\u202f]/g, "") + (m[2] ? "." + m[2].padEnd(2, "0") : ""));
+    if (!m[2] && m[3]) amount += parseInt(m[3], 10) / 100;
+    matched = m[0];
+  }
+  // b) Montant en toutes lettres suivi de « euros » (+ centimes en lettres)
+  if (amount == null) {
+    m = text.match(new RegExp("(" + FR_NUM_WORD + "(?:\\s+" + FR_NUM_WORD + ")*)\\s+(?:euros?|€)(?:\\s+(?:et\\s+)?(" + FR_NUM_WORD + "(?:\\s+" + FR_NUM_WORD + ")*)(?:\\s*centimes?)?)?"));
+    if (m) {
+      const euros = frWordsToNumber(m[1].split(" "));
+      const cents = m[2] ? frWordsToNumber(m[2].split(" ")) : 0;
+      if (euros != null && cents != null && cents < 100) { amount = euros + cents / 100; matched = m[0]; }
+    }
+  }
+  // c) Repli : premier nombre en chiffres (« courses 32,50 »)
+  if (amount == null) {
+    m = text.match(/(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,](\d{1,2}))?/);
+    if (m) {
+      amount = parseFloat(m[1].replace(/[ \u00a0\u202f]/g, "") + (m[2] ? "." + m[2].padEnd(2, "0") : ""));
+      matched = m[0];
+    }
+  }
+  if (amount != null) amount = Math.round(amount * 100) / 100;
+  let label = text.replace(matched, " ").replace(/euros?|€|centimes?/g, " ").replace(/\s+/g, " ").trim();
   const isIncome = INCOME_WORDS.some((w) => text.includes(w));
   let category = "Autre";
   if (isIncome) category = "Revenu";
@@ -200,14 +241,45 @@ function parseUtterance(raw) {
 
 /* ── Stockage ── */
 const STORE_KEY = "budget-vocal-v1";
+function normalizeData(d) {
+  if (!d || typeof d !== "object") return null;
+  const entries = Array.isArray(d.entries) ? d.entries.filter((e) =>
+    e && typeof e.amount === "number" && isFinite(e.amount) && typeof e.ts === "number") : [];
+  return {
+    entries,
+    seen: (d.seen && typeof d.seen === "object") ? d.seen : {},
+    subs: Array.isArray(d.subs) ? d.subs : [],
+    emails: Array.isArray(d.emails) ? d.emails.filter((e) => typeof e === "string") : [],
+    profile: (d.profile && typeof d.profile === "object") ? d.profile : {},
+  };
+}
 async function loadData() {
+  let rawValue = null;
   try {
     const r = await window.storage.get(STORE_KEY);
-    return r ? JSON.parse(r.value) : { entries: [], seen: {} };
-  } catch { return { entries: [], seen: {} }; }
+    rawValue = r ? r.value : null;
+  } catch { return normalizeData({}); }
+  if (rawValue == null) return normalizeData({});
+  try {
+    const data = normalizeData(JSON.parse(rawValue));
+    if (data) return data;
+    throw new Error("format inattendu");
+  } catch (e) {
+    // Données illisibles : on conserve une copie avant de repartir à zéro,
+    // pour ne jamais écraser l'historique sans trace.
+    try { await window.storage.set(STORE_KEY + "-illisible-" + Date.now(), rawValue); } catch {}
+    console.error("load", e);
+    alert("Tes données enregistrées étaient illisibles. Une copie de secours a été conservée sur l'appareil, mais l'app repart d'un historique vide. Pense à exporter une sauvegarde depuis l'onglet Rapports.");
+    return normalizeData({});
+  }
 }
 async function saveData(data) {
-  try { await window.storage.set(STORE_KEY, JSON.stringify(data)); } catch (e) { console.error("save", e); }
+  try { await window.storage.set(STORE_KEY, JSON.stringify(data)); return true; }
+  catch (e) {
+    console.error("save", e);
+    alert("⚠️ Sauvegarde impossible (stockage plein ou bloqué). Exporte une copie depuis l'onglet Rapports pour ne rien perdre.");
+    return false;
+  }
 }
 
 /* ── Agrégations ── */
@@ -529,7 +601,7 @@ function BudgetVocal() {
         {tab === "abos" && <AbosView subs={data.subs || []} emails={data.emails || []} onChange={async (subs, emails) => { const nd = { ...data, subs, emails }; setData(nd); await saveData(nd); }} />}
         {tab === "aides" && <AidesView profile={data.profile || {}} onSave={async (p) => { const nd = { ...data, profile: p }; setData(nd); await saveData(nd); }} />}
         {tab === "bons" && <DealsView />}
-        {tab === "rapports" && <ReportsMenu onOpen={(k) => setReport({ kind: k, auto: false })} />}
+        {tab === "rapports" && <ReportsMenu onOpen={(k) => setReport({ kind: k, auto: false })} data={data} onImport={async (nd) => { setData(nd); await saveData(nd); }} />}
         {tab === "historique" && <HistoryView entries={data.entries} onDelete={deleteEntry} onEdit={(e) => setEditing({ ...e })} />}
       </main>
 
@@ -709,7 +781,7 @@ function DealsView() {
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <p style={{ fontSize: 13, color: C.inkSoft, lineHeight: 1.6, margin: "0 2px" }}>
-        Sélection pour une famille de 5 à Paris. Les catalogues des enseignes changent chaque semaine (nouveau prospectus Lidl dès le mercredi) — le conseil du jour 🔔 te rappelle les bons réflexes.
+        Sélection pour une famille à Paris. Les catalogues des enseignes changent chaque semaine (nouveau prospectus Lidl dès le mercredi) — le conseil du jour 🔔 te rappelle les bons réflexes.
       </p>
       {DEALS.map((sec) => (
         <div key={sec.section}>
@@ -729,10 +801,9 @@ function DealsView() {
 }
 
 /* ═════════ ABONNEMENTS (multi-adresses + rappels résiliation) ═════════ */
-const SUB_SUGGESTIONS = [
-  { name: "Apple Services", amount: 10.99, period: "mois", day: 7, email: "imvddj@gmail.com" },
-  { name: "Spotify", amount: 7.07, period: "mois", day: 23, email: "imvddj@gmail.com" },
-];
+/* Suggestions d'abonnements : volontairement vide dans le code public.
+   Les abonnements réels se saisissent dans l'app et restent sur l'appareil. */
+const SUB_SUGGESTIONS = [];
 
 function AbosView({ subs, emails, onChange }) {
   const [newEmail, setNewEmail] = useState("");
@@ -790,7 +861,7 @@ function AbosView({ subs, emails, onChange }) {
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <input value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addEmail()}
-            placeholder="azedinedj@gmail.com" inputMode="email" autoCapitalize="none"
+            placeholder="ton.adresse@exemple.fr" inputMode="email" autoCapitalize="none"
             style={{ flex: 1, padding: "10px 12px", borderRadius: 10, border: `1px solid ${C.line}`, fontSize: 14, fontFamily: FONT_MONO, outline: "none", minWidth: 0 }} />
           <button onClick={addEmail} style={{ padding: "10px 16px", borderRadius: 10, border: "none", background: C.ink, color: C.paper, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>+</button>
         </div>
@@ -799,7 +870,7 @@ function AbosView({ subs, emails, onChange }) {
       {/* Suggestions issues du scan Gmail */}
       {suggestions.length > 0 && (
         <div style={{ background: "#E7F2EB", border: `1px dashed ${C.income}`, borderRadius: 14, padding: "13px 15px" }}>
-          <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 8 }}>🔎 Détectés dans la boîte connectée</div>
+          <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 8 }}>🔎 Suggestions</div>
           {suggestions.map((sg) => (
             <div key={sg.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0" }}>
               <span style={{ fontSize: 13.5 }}>{sg.name} · <span style={{ fontFamily: FONT_MONO }}>{fmt(sg.amount)}/mois</span> · le {sg.day}</span>
@@ -885,7 +956,7 @@ function AbosView({ subs, emails, onChange }) {
 /* ═════════ AIDES (selon revenu fiscal de référence) ═════════ */
 function AidesView({ profile, onSave }) {
   const [rfr, setRfr] = useState(profile.rfr ?? "");
-  const [kids, setKids] = useState(profile.kids ?? 3);
+  const [kids, setKids] = useState(profile.kids ?? 0);
   const [saved, setSaved] = useState(!!profile.rfr);
 
   const submit = () => {
@@ -908,7 +979,7 @@ function AidesView({ profile, onSave }) {
   const aides = R ? [
     {
       ...badge(R <= arsPlafond, R <= arsPlafond + 1400),
-      name: "Allocation de rentrée scolaire (13 ans)",
+      name: "Allocation de rentrée scolaire",
       d: `≈ 450 € versés vers le 20 août (11-14 ans). Plafond ${kids} enfants : ${arsPlafond.toLocaleString("fr-FR")} €. Léger dépassement = ARS différentielle possible. Automatique via la CAF.`,
     },
     {
@@ -928,18 +999,18 @@ function AidesView({ profile, onSave }) {
     }] : []),
     {
       ...badge(R <= 29000, R <= 33000),
-      name: "Bourse de collège (13 ans)",
+      name: "Bourse de collège",
       d: "De ~84 à ~510 €/an selon l'échelon (indicatif). Demande sur le portail Scolarité Services en septembre — non automatique !",
     },
     {
       ...badge(R <= 45000, R <= 60000),
-      name: "Bourse CROUS (étudiants 20 & 22 ans)",
-      d: "Dépend du RFR + points de charge (2 enfants étudiants = points en plus, donc plafonds relevés). Si boursiers : Resto U à 1 €, exonération CVEC et frais d'inscription. Simulateur : simulateur.lescrous.fr — dossier DSE janvier-mai.",
+      name: "Bourse CROUS (étudiants)",
+      d: "Dépend du RFR + points de charge (les enfants étudiants donnent des points en plus, donc des plafonds relevés). Si boursiers : Resto U à 1 €, exonération CVEC et frais d'inscription. Simulateur : simulateur.lescrous.fr — dossier DSE janvier-mai.",
     },
     {
       ...badge(R <= 27000, R <= 36500),
       name: "Complémentaire santé solidaire (CSS)",
-      d: "Mutuelle gratuite (ou < 1 €/jour/personne jusqu'à ~36 500 € pour 5, indicatif). Grosse économie si vous payez une mutuelle familiale. Demande sur ameli.fr.",
+      d: "Mutuelle gratuite (ou < 1 €/jour/personne selon la taille du foyer, indicatif). Grosse économie si vous payez une mutuelle familiale. Demande sur ameli.fr.",
     },
     {
       t: "🟡 Selon quotient CAF", c: C.alert,
@@ -974,7 +1045,7 @@ function AidesView({ profile, onSave }) {
             style={{ width: 38, height: 38, borderRadius: 999, border: `1px solid ${kids < 8 ? C.ink : C.line}`, background: C.ink, color: C.paper, fontSize: 20, fontWeight: 600, cursor: kids < 8 ? "pointer" : "default" }}>+</button>
         </div>
         <div style={{ fontSize: 11.5, color: C.inkSoft, marginTop: 8 }}>
-          💡 Les enfants de 20 et 22 ans comptent seulement s'ils sont rattachés à votre foyer fiscal.
+          💡 Les enfants majeurs comptent seulement s'ils sont rattachés à votre foyer fiscal.
         </div>
         <button onClick={submit} disabled={!parseFloat(String(rfr).replace(",", "."))} style={{ width: "100%", marginTop: 12, padding: 13, borderRadius: 12, border: "none", background: parseFloat(String(rfr).replace(",", ".")) ? C.ink : C.line, color: C.paper, fontSize: 14.5, fontWeight: 600, cursor: "pointer" }}>
           {saved ? "✓ Enregistré — mettre à jour" : "Évaluer mes aides"}
@@ -1007,7 +1078,7 @@ function AidesView({ profile, onSave }) {
 }
 
 /* ═════════ MENU RAPPORTS ═════════ */
-function ReportsMenu({ onOpen }) {
+function ReportsMenu({ onOpen, data, onImport }) {
   const items = [
     ["jour", "Rapport quotidien", "Généré automatiquement chaque jour à 20h"],
     ["semaine", "Rapport hebdomadaire", "Chaque dimanche soir, après le quotidien"],
@@ -1021,10 +1092,63 @@ function ReportsMenu({ onOpen }) {
           <div style={{ fontSize: 12.5, color: C.inkSoft, marginTop: 3 }}>{s}</div>
         </button>
       ))}
+
+      <BackupCard data={data} onImport={onImport} />
       <p style={{ fontSize: 12.5, color: C.inkSoft, lineHeight: 1.6, margin: "6px 2px 0" }}>
-        Les rapports s'affichent automatiquement dès que tu ouvres l'app après 20h. Ton rappel iPhone quotidien à 20h est déjà en place. ✅
+        Les rapports s'affichent automatiquement dès que tu ouvres l'app après 20h. Astuce : un rappel quotidien à 20h sur ton téléphone aide à ne pas oublier de saisir la journée.
       </p>
     </section>
+  );
+}
+
+
+/* ═════════ SAUVEGARDE (export / import JSON) ═════════ */
+function BackupCard({ data, onImport }) {
+  const [msg, setMsg] = useState("");
+  const exportBackup = () => {
+    const payload = { app: "budget-vocal", version: 1, exportedAt: new Date().toISOString(), data };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "budget-vocal-sauvegarde-" + dayKey(new Date()) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setMsg("✓ Sauvegarde exportée. Garde le fichier en lieu sûr (Fichiers, iCloud…).");
+  };
+  const importBackup = async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const nd = normalizeData(parsed && parsed.data ? parsed.data : parsed);
+      if (!nd) throw new Error("format inattendu");
+      if (!confirm(`Importer cette sauvegarde (${nd.entries.length} opérations) ? Elle remplacera les données actuelles de l'app.`)) return;
+      await onImport(nd);
+      setMsg("✓ Sauvegarde importée : " + nd.entries.length + " opérations restaurées.");
+    } catch (e) {
+      console.error("import", e);
+      setMsg("⚠️ Fichier illisible : ce n'est pas une sauvegarde Budget Vocal valide. Rien n'a été modifié.");
+    }
+  };
+  return (
+    <div style={{ background: C.card, border: `1px solid ${C.line}`, borderRadius: 14, padding: "16px 18px", marginTop: 4 }}>
+      <div style={{ fontSize: 15.5, fontWeight: 600 }}>💾 Sauvegarde de tes données</div>
+      <div style={{ fontSize: 12.5, color: C.inkSoft, marginTop: 3, lineHeight: 1.55 }}>
+        Tes données vivent uniquement sur ce téléphone. Exporte une copie de temps en temps : en cas de changement d'appareil ou de purge du navigateur, tu pourras tout restaurer ici.
+      </div>
+      <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+        <button onClick={exportBackup} style={{ flex: 1, padding: 12, borderRadius: 12, border: "none", background: C.ink, color: C.paper, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>Exporter</button>
+        <label style={{ flex: 1, padding: 12, borderRadius: 12, border: `1px solid ${C.ink}`, color: C.ink, fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "center", boxSizing: "border-box" }}>
+          Importer
+          <input type="file" accept="application/json,.json" onChange={importBackup} style={{ display: "none" }} />
+        </label>
+      </div>
+      {msg && <div style={{ fontSize: 12.5, color: C.inkSoft, marginTop: 10, lineHeight: 1.55 }}>{msg}</div>}
+    </div>
   );
 }
 
